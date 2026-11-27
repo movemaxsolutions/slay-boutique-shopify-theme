@@ -1,0 +1,250 @@
+<style>
+.boutique-contact-section {
+  background-color: var(--clr-ivory);
+  padding: 8rem 0;
+}
+.boutique-contact__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  max-width: var(--page-width, 120rem);
+  margin: 0 auto;
+  padding: 0 3rem;
+  gap: 8rem;
+}
+@media (max-width: 749px) {
+  .boutique-contact__grid { grid-template-columns: 1fr; gap: 5rem; }
+}
+
+/* Form side */
+.boutique-contact__form-side {}
+.boutique-contact__form-eyebrow {
+  font-family: var(--font-body);
+  font-size: 1.0rem; font-weight: 300;
+  letter-spacing: 0.3em; text-transform: uppercase;
+  color: var(--clr-gold); margin-bottom: 1.6rem;
+  display: flex; align-items: center; gap: 1rem;
+}
+.boutique-contact__form-eyebrow::before {
+  content: ''; display: block;
+  width: 2.5rem; height: 1px; background: var(--clr-gold);
+}
+.boutique-contact__form-heading {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 4vw, 4.5rem);
+  font-weight: 300; line-height: 1.1;
+  color: var(--clr-charcoal);
+  margin-bottom: 1.4rem;
+}
+.boutique-contact__form-sub {
+  font-family: var(--font-body);
+  font-size: 1.4rem; font-weight: 300;
+  line-height: 1.8; color: var(--clr-mid);
+  margin-bottom: 3.5rem; max-width: 44ch;
+}
+
+/* Field styling */
+.boutique-contact__field {
+  margin-bottom: 2rem;
+}
+.boutique-contact__label {
+  font-family: var(--font-body);
+  font-size: 1.05rem; font-weight: 400;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--clr-charcoal);
+  display: block; margin-bottom: 0.8rem;
+}
+.boutique-contact__input,
+.boutique-contact__textarea,
+.boutique-contact__select {
+  width: 100%;
+  font-family: var(--font-body);
+  font-size: 1.4rem; font-weight: 300;
+  color: var(--clr-charcoal);
+  background: transparent;
+  border: 1px solid var(--clr-border);
+  border-radius: 0;
+  padding: 1.4rem 1.8rem;
+  outline: none;
+  transition: border-color 0.25s ease;
+  -webkit-appearance: none;
+}
+.boutique-contact__input:focus,
+.boutique-contact__textarea:focus {
+  border-color: var(--clr-charcoal);
+}
+.boutique-contact__input::placeholder,
+.boutique-contact__textarea::placeholder {
+  color: var(--clr-mid);
+}
+.boutique-contact__textarea {
+  min-height: 14rem; resize: vertical;
+}
+.boutique-contact__submit {
+  width: 100%;
+  font-family: var(--font-body);
+  font-size: 1.1rem; font-weight: 400;
+  letter-spacing: 0.18em; text-transform: uppercase;
+  padding: 1.8rem 3rem;
+  background-color: var(--clr-charcoal);
+  color: var(--clr-ivory);
+  border: 1px solid var(--clr-charcoal);
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  margin-top: 0.8rem;
+}
+.boutique-contact__submit:hover {
+  background-color: transparent;
+  color: var(--clr-charcoal);
+}
+
+/* Info side */
+.boutique-contact__info-side {
+  display: flex; flex-direction: column;
+  justify-content: flex-start; gap: 4rem;
+  padding-top: 7rem;
+}
+.boutique-contact__info-item {}
+.boutique-contact__info-label {
+  font-family: var(--font-body);
+  font-size: 1.0rem; font-weight: 400;
+  letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--clr-gold); margin-bottom: 0.8rem;
+}
+.boutique-contact__info-value {
+  font-family: var(--font-display);
+  font-size: 2rem; font-weight: 400;
+  color: var(--clr-charcoal); line-height: 1.4;
+}
+.boutique-contact__info-value a {
+  color: inherit; text-decoration: none;
+  border-bottom: 1px solid var(--clr-border);
+  transition: border-color 0.2s ease;
+}
+.boutique-contact__info-value a:hover {
+  border-color: var(--clr-charcoal);
+}
+.boutique-contact__divider {
+  width: 4rem; height: 1px;
+  background-color: var(--clr-border);
+}
+.boutique-contact__social {
+  display: flex; gap: 1.6rem; align-items: center; flex-wrap: wrap;
+}
+.boutique-contact__social-link {
+  font-family: var(--font-body);
+  font-size: 1.05rem; font-weight: 300;
+  letter-spacing: 0.15em; text-transform: uppercase;
+  color: var(--clr-mid); text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: all 0.25s ease;
+}
+.boutique-contact__social-link:hover {
+  color: var(--clr-charcoal);
+  border-bottom-color: var(--clr-charcoal);
+}
+</style>
+
+<div class="boutique-contact-section">
+  <div class="boutique-contact__grid">
+
+    <!-- Contact Form -->
+    <div class="boutique-contact__form-side">
+      <p class="boutique-contact__form-eyebrow">Send a Message</p>
+      <h2 class="boutique-contact__form-heading">{{ section.settings.heading }}</h2>
+      <p class="boutique-contact__form-sub">{{ section.settings.subtext }}</p>
+
+      {%- form 'contact', id: 'boutique-contact-form' -%}
+        {%- if form.posted_successfully? -%}
+          <div style="background:var(--clr-cream);border:1px solid var(--clr-gold);padding:2.4rem;margin-bottom:2rem;font-family:var(--font-body);font-size:1.4rem;color:var(--clr-charcoal);">
+            ✦ Thank you! Your message has been sent. We will be in touch within 24 hours.
+          </div>
+        {%- endif -%}
+        {%- if form.errors -%}
+          <div style="background:#fff0f0;border:1px solid #e88;padding:2rem;margin-bottom:2rem;font-family:var(--font-body);font-size:1.3rem;color:#c00;">
+            {{ form.errors | default_errors }}
+          </div>
+        {%- endif -%}
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.6rem;">
+          <div class="boutique-contact__field">
+            <label class="boutique-contact__label" for="bc-name">Name</label>
+            <input class="boutique-contact__input" type="text" id="bc-name" name="contact[name]" autocomplete="name" placeholder="Your full name" value="{% if form.name %}{{ form.name }}{% endif %}">
+          </div>
+          <div class="boutique-contact__field">
+            <label class="boutique-contact__label" for="bc-email">Email</label>
+            <input class="boutique-contact__input" type="email" id="bc-email" name="contact[email]" autocomplete="email" placeholder="your@email.com" value="{% if form.email %}{{ form.email }}{% endif %}" required>
+          </div>
+        </div>
+
+        <div class="boutique-contact__field">
+          <label class="boutique-contact__label" for="bc-subject">Subject</label>
+          <input class="boutique-contact__input" type="text" id="bc-subject" name="contact[subject]" placeholder="How can we help?">
+        </div>
+
+        <div class="boutique-contact__field">
+          <label class="boutique-contact__label" for="bc-message">Message</label>
+          <textarea class="boutique-contact__textarea" id="bc-message" name="contact[body]" placeholder="Tell us more...">{% if form.body %}{{ form.body }}{% endif %}</textarea>
+        </div>
+
+        <button type="submit" class="boutique-contact__submit">Send Message</button>
+      {%- endform -%}
+    </div>
+
+    <!-- Info Side -->
+    <div class="boutique-contact__info-side">
+      <div class="boutique-contact__info-item">
+        <div class="boutique-contact__info-label">Email Us</div>
+        <div class="boutique-contact__info-value">
+          <a href="mailto:{{ section.settings.email }}">{{ section.settings.email }}</a>
+        </div>
+      </div>
+
+      <div class="boutique-contact__divider"></div>
+
+      <div class="boutique-contact__info-item">
+        <div class="boutique-contact__info-label">Response Time</div>
+        <div class="boutique-contact__info-value">{{ section.settings.response_time }}</div>
+      </div>
+
+      <div class="boutique-contact__divider"></div>
+
+      <div class="boutique-contact__info-item">
+        <div class="boutique-contact__info-label">Studio Hours</div>
+        <div class="boutique-contact__info-value">{{ section.settings.hours }}</div>
+      </div>
+
+      <div class="boutique-contact__divider"></div>
+
+      <div class="boutique-contact__info-item">
+        <div class="boutique-contact__info-label">Follow Along</div>
+        <div class="boutique-contact__social">
+          {%- if settings.social_instagram_link != blank -%}
+            <a href="{{ settings.social_instagram_link }}" class="boutique-contact__social-link" target="_blank">Instagram</a>
+          {%- endif -%}
+          {%- if settings.social_tiktok_link != blank -%}
+            <a href="{{ settings.social_tiktok_link }}" class="boutique-contact__social-link" target="_blank">TikTok</a>
+          {%- endif -%}
+          {%- if settings.social_pinterest_link != blank -%}
+            <a href="{{ settings.social_pinterest_link }}" class="boutique-contact__social-link" target="_blank">Pinterest</a>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Boutique Contact",
+  "tag": "section",
+  "settings": [
+    { "type": "text",     "id": "heading",       "label": "Heading",       "default": "We'd love to hear from you" },
+    { "type": "textarea", "id": "subtext",        "label": "Subtext",       "default": "Whether you have a question about an order, need styling advice, or just want to say hello — our team is here." },
+    { "type": "text",     "id": "email",          "label": "Email",         "default": "hello@slay.com" },
+    { "type": "text",     "id": "response_time",  "label": "Response Time", "default": "Within 24 hours" },
+    { "type": "text",     "id": "hours",          "label": "Hours",         "default": "Mon – Fri, 9am – 6pm EST" }
+  ],
+  "presets": [{ "name": "Boutique Contact" }]
+}
+{% endschema %}

@@ -1,0 +1,199 @@
+<style>
+.boutique-image-text {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 90vh;
+  background-color: var(--clr-ivory);
+  border-top: 1px solid var(--clr-border);
+}
+.boutique-image-text--reverse {
+  direction: rtl;
+}
+.boutique-image-text--reverse > * {
+  direction: ltr;
+}
+@media (max-width: 990px) {
+  .boutique-image-text { grid-template-columns: 1fr; min-height: auto; }
+}
+
+.boutique-image-text__image {
+  position: relative;
+  overflow: hidden;
+  height: 100%;
+}
+.boutique-image-text__image img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform 10s ease;
+}
+.boutique-image-text:hover .boutique-image-text__image img {
+  transform: scale(1.1);
+}
+
+.boutique-image-text__content {
+  display: flex; flex-direction: column;
+  justify-content: center; align-items: flex-start;
+  padding: 10rem 12rem;
+  position: relative;
+}
+@media (max-width: 1200px) {
+  .boutique-image-text__content { padding: 8rem 6rem; }
+}
+@media (max-width: 749px) {
+  .boutique-image-text__content { padding: 6rem 3rem; }
+}
+
+.boutique-image-text__script-accent {
+  position: absolute;
+  top: 5rem;
+  right: 5rem;
+  font-family: var(--font-script);
+  font-size: 8rem;
+  color: var(--clr-secondary);
+  opacity: 0.15;
+  pointer-events: none;
+}
+
+.boutique-image-text__eyebrow {
+  font-family: var(--font-body);
+  font-size: 1.1rem; font-weight: 500;
+  letter-spacing: 0.25em; text-transform: uppercase;
+  color: var(--clr-mid); margin-bottom: 2.5rem;
+  display: flex; align-items: center; gap: 1.5rem;
+}
+.boutique-image-text__eyebrow::before {
+  content: ''; display: block;
+  width: 2.5rem; height: 1px; background-color: var(--clr-secondary);
+}
+
+.boutique-image-text__title {
+  font-family: var(--font-display) !important;
+  font-size: clamp(3.5rem, 5vw, 5.5rem);
+  font-weight: 300; line-height: 1.05;
+  color: var(--clr-charcoal); margin-bottom: 3rem;
+}
+
+.boutique-image-text__text {
+  font-family: var(--font-body);
+  font-size: 1.3rem; font-weight: 300;
+  line-height: 1.8; color: var(--clr-mid);
+  margin-bottom: 5rem; max-width: 50ch;
+}
+
+.boutique-image-text__link {
+  font-family: var(--font-body);
+  font-size: 1.1rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--clr-charcoal);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  transition: color var(--transition-fast);
+}
+
+.boutique-image-text__link:hover {
+  color: var(--clr-secondary);
+}
+
+.boutique-image-text__link span {
+  display: inline-block;
+  width: 2rem;
+  height: 1px;
+  background-color: currentColor;
+  margin-left: 1rem;
+  transition: width var(--transition-fast);
+}
+
+.boutique-image-text__link:hover span {
+  width: 3.5rem;
+}
+</style>
+
+<div class="boutique-image-text reveal-up {% if section.settings.layout == 'image_right' %}boutique-image-text--reverse{% endif %}">
+  
+  <div class="boutique-image-text__image">
+    {%- if section.settings.image != blank -%}
+      {{ section.settings.image | image_url: width: 1200 | image_tag: loading: 'lazy', alt: section.settings.title }}
+    {%- else -%}
+      <img src="{{ 'boutique_story.png' | asset_url }}" alt="Highlight" style="width: 100%; height: 100%; object-fit: cover;">
+    {%- endif -%}
+  </div>
+
+  <div class="boutique-image-text__content">
+    <div class="boutique-image-text__script-accent">{{ section.settings.eyebrow | downcase }}</div>
+
+    {%- if section.settings.eyebrow != blank -%}
+      <p class="boutique-image-text__eyebrow">{{ section.settings.eyebrow }}</p>
+    {%- endif -%}
+    
+    {%- if section.settings.title != blank -%}
+      <h2 class="boutique-image-text__title">{{ section.settings.title }}</h2>
+    {%- endif -%}
+    
+    {%- if section.settings.text != blank -%}
+      <p class="boutique-image-text__text">{{ section.settings.text }}</p>
+    {%- endif -%}
+    
+    {%- if section.settings.btn_label != blank -%}
+      <a href="{{ section.settings.btn_link }}" class="boutique-image-text__link">
+        {{ section.settings.btn_label }} <span></span>
+      </a>
+    {%- endif -%}
+  </div>
+
+</div>
+
+{% schema %}
+{
+  "name": "Boutique Image Text",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Image alignment",
+      "options": [
+        { "value": "image_left", "label": "Left" },
+        { "value": "image_right", "label": "Right" }
+      ],
+      "default": "image_left"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "The Silk Edit"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Elevated Comfort"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "Discover our newest collection of pure silk essentials. Designed to drape perfectly and feel luxurious against the skin."
+    },
+    {
+      "type": "text",
+      "id": "btn_label",
+      "label": "Button Label",
+      "default": "Discover More"
+    },
+    {
+      "type": "url",
+      "id": "btn_link",
+      "label": "Button Link"
+    }
+  ],
+  "presets": [{ "name": "Boutique Image Text" }]
+}
+{% endschema %}

@@ -1,0 +1,80 @@
+<style>
+.boutique-policy-wrapper {
+  padding: 10rem 3rem;
+  background-color: var(--clr-ivory);
+  min-height: 80vh;
+}
+.boutique-policy-container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+.boutique-policy__eyebrow {
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--clr-secondary);
+  display: block;
+  text-align: center;
+  margin-bottom: 2rem;
+}
+.boutique-policy__title {
+  font-family: var(--font-display) !important;
+  font-size: clamp(3rem, 5vw, 4.5rem);
+  font-weight: 300;
+  text-align: center;
+  color: var(--clr-charcoal);
+  margin-bottom: 6rem;
+  text-transform: uppercase;
+}
+.boutique-policy__content {
+  font-family: var(--font-body);
+  font-size: 1.1rem;
+  line-height: 2;
+  color: var(--clr-mid);
+}
+.boutique-policy__section {
+  margin-bottom: 5rem;
+}
+.boutique-policy__section-title {
+  font-family: var(--font-display) !important;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--clr-charcoal);
+  margin-bottom: 2rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+</style>
+
+<div class="boutique-policy-wrapper">
+  <div class="boutique-policy-container">
+    <span class="boutique-policy__eyebrow">Customer Care</span>
+    <h1 class="boutique-policy__title">Refund Policy</h1>
+
+    <div class="boutique-policy__content">
+      <div class="boutique-policy__section">
+        <h2 class="boutique-policy__section-title">01. Returns</h2>
+        <p>We have a 30-day return policy, which means you have 30 days after receiving your item to request a return. To be eligible for a return, your item must be in the same condition that you received it, unworn or unused, with tags, and in its original packaging. You’ll also need the receipt or proof of purchase.</p>
+      </div>
+
+      <div class="boutique-policy__section">
+        <h2 class="boutique-policy__section-title">02. Damages & Issues</h2>
+        <p>Please inspect your order upon reception and contact us immediately if the item is defective, damaged or if you receive the wrong item, so that we can evaluate the issue and make it right.</p>
+      </div>
+
+      <div class="boutique-policy__section">
+        <h2 class="boutique-policy__section-title">03. Refunds</h2>
+        <p>We will notify you once we’ve received and inspected your return, and let you know if the refund was approved or not. If approved, you’ll be automatically refunded on your original payment method. Please remember it can take some time for your bank or credit card company to process and post the refund too.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Boutique Refund Policy",
+  "settings": []
+}
+{% endschema %}

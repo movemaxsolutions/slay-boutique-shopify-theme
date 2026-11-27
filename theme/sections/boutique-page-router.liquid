@@ -1,0 +1,165 @@
+<style>
+.boutique-page-wrapper {
+  padding: 10rem 3rem;
+  background-color: var(--clr-ivory);
+  min-height: 80vh;
+}
+.boutique-page-container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+.boutique-page__eyebrow {
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--clr-secondary);
+  display: block;
+  text-align: center;
+  margin-bottom: 2rem;
+}
+.boutique-page__title {
+  font-family: var(--font-display) !important;
+  font-size: clamp(3rem, 5vw, 4.5rem);
+  font-weight: 300;
+  text-align: center;
+  color: var(--clr-charcoal);
+  margin-bottom: 6rem;
+  text-transform: uppercase;
+}
+.boutique-page__content {
+  font-family: var(--font-body);
+  font-size: 1.1rem;
+  line-height: 2;
+  color: var(--clr-mid);
+}
+.boutique-page__section {
+  margin-bottom: 5rem;
+}
+.boutique-page__section-title {
+  font-family: var(--font-display) !important;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--clr-charcoal);
+  margin-bottom: 2rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.boutique-page__section p {
+  margin-bottom: 1.5rem;
+}
+</style>
+
+{%- assign handle = page.handle -%}
+
+{%- if handle == 'about' -%}
+  <div class="boutique-page-wrapper">
+    <div class="boutique-page-container">
+      <span class="boutique-page__eyebrow">Who We Are</span>
+      <h1 class="boutique-page__title">About Us</h1>
+      <div class="boutique-page__content">
+        <div class="boutique-page__section">
+          <h2 class="boutique-page__section-title">01. Our Story</h2>
+          <p>SLAY began in 2022 with a simple belief — that every woman deserves access to curated, beautiful pieces that make her feel like the best version of herself, every single day.</p>
+          <p>We travel the world to source ethically made, timeless fashion from independent designers who share our obsession with quality, craft, and conscious style.</p>
+        </div>
+        <div class="boutique-page__section">
+          <h2 class="boutique-page__section-title">02. Our Philosophy</h2>
+          <p>Style is a way to say who you are without having to speak. Every piece in our collection is handpicked with purpose — no fillers, no fast fashion. Only items that earn a place in your wardrobe forever.</p>
+        </div>
+        <div class="boutique-page__section">
+          <h2 class="boutique-page__section-title">03. Our Promise</h2>
+          <p>We partner exclusively with makers who pay fair wages, use sustainable materials, and operate with full transparency. We reject the throwaway culture of trend cycles. Our pieces are designed to be worn for years, not seasons.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+{%- elsif handle == 'faq' -%}
+  <div class="boutique-page-wrapper">
+    <div class="boutique-page-container">
+      <span class="boutique-page__eyebrow">Your Questions, Answered</span>
+      <h1 class="boutique-page__title">FAQ</h1>
+      <div class="boutique-page__content">
+        <div class="boutique-page__section">
+          <h2 class="boutique-page__section-title">How long does shipping take?</h2>
+          <p>All orders are processed within 1-2 business days. Standard shipping typically takes 5-7 business days. Expedited options are available at checkout.</p>
+        </div>
+        <div class="boutique-page__section">
+          <h2 class="boutique-page__section-title">What is your return policy?</h2>
+          <p>We offer a 30-day return policy. Items must be unworn, unused, with original tags and packaging. Contact our team to initiate a return.</p>
+        </div>
+        <div class="boutique-page__section">
+          <h2 class="boutique-page__section-title">Do you ship internationally?</h2>
+          <p>Yes! Slay Beauty ships worldwide. International orders may be subject to import duties and taxes, which are the customer's responsibility.</p>
+        </div>
+        <div class="boutique-page__section">
+          <h2 class="boutique-page__section-title">How can I contact support?</h2>
+          <p>You can reach our team via the Contact page or email us directly at support@slaybeauty.com. We respond within 24 hours on business days.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+{%- elsif handle == 'shipping' -%}
+  <div class="boutique-page-wrapper">
+    <div class="boutique-page-container">
+      <span class="boutique-page__eyebrow">Customer Care</span>
+      <h1 class="boutique-page__title">Shipping Information</h1>
+      <div class="boutique-page__content">
+        <div class="boutique-page__section">
+          <h2 class="boutique-page__section-title">01. Processing Times</h2>
+          <p>All orders are processed within 1-2 business days. Orders are not shipped or delivered on weekends or holidays. If we are experiencing a high volume of orders, shipments may be delayed by a few days.</p>
+        </div>
+        <div class="boutique-page__section">
+          <h2 class="boutique-page__section-title">02. Shipping Rates & Delivery</h2>
+          <p>Shipping charges for your order will be calculated and displayed at checkout. We offer complimentary standard shipping on all orders over $150. For expedited shipping, additional fees will apply based on your location.</p>
+        </div>
+        <div class="boutique-page__section">
+          <h2 class="boutique-page__section-title">03. International Shipping</h2>
+          <p>Slay Beauty ships worldwide. Please note that international orders may be subject to import duties and taxes (including VAT), which are incurred once a shipment reaches your destination country. Slay Beauty is not responsible for these charges.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+{%- elsif handle == 'refund-policy' -%}
+  <div class="boutique-page-wrapper">
+    <div class="boutique-page-container">
+      <span class="boutique-page__eyebrow">Customer Care</span>
+      <h1 class="boutique-page__title">Refund Policy</h1>
+      <div class="boutique-page__content">
+        <div class="boutique-page__section">
+          <h2 class="boutique-page__section-title">01. Returns</h2>
+          <p>We have a 30-day return policy, which means you have 30 days after receiving your item to request a return. To be eligible for a return, your item must be in the same condition that you received it, unworn or unused, with tags, and in its original packaging.</p>
+        </div>
+        <div class="boutique-page__section">
+          <h2 class="boutique-page__section-title">02. Damages & Issues</h2>
+          <p>Please inspect your order upon reception and contact us immediately if the item is defective, damaged or if you receive the wrong item, so that we can evaluate the issue and make it right.</p>
+        </div>
+        <div class="boutique-page__section">
+          <h2 class="boutique-page__section-title">03. Refunds</h2>
+          <p>We will notify you once we've received and inspected your return, and let you know if the refund was approved or not. If approved, you'll be automatically refunded on your original payment method. Please allow some time for your bank to process the refund.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+{%- else -%}
+  <div class="boutique-page-wrapper">
+    <div class="boutique-page-container">
+      <h1 class="boutique-page__title">{{ page.title }}</h1>
+      <div class="boutique-page__content">
+        {{ page.content }}
+      </div>
+    </div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Boutique Page Router",
+  "settings": []
+}
+{% endschema %}

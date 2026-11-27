@@ -1,0 +1,219 @@
+<style>
+.boutique-featured-blog {
+  padding: 10rem 3rem;
+  background-color: var(--clr-ivory);
+}
+
+.boutique-blog__header {
+  text-align: center;
+  margin-bottom: 8rem;
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.boutique-blog__eyebrow {
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--clr-secondary);
+  display: block;
+  margin-bottom: 1.5rem;
+}
+
+.boutique-blog__title {
+  font-family: var(--font-display) !important;
+  font-size: clamp(3rem, 5vw, 4.5rem);
+  font-weight: 300;
+  color: var(--clr-charcoal);
+  margin: 0;
+}
+
+.boutique-blog__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3rem;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+@media (max-width: 990px) {
+  .boutique-blog__grid { grid-template-columns: repeat(2, 1fr); gap: 2rem; }
+}
+
+@media (max-width: 749px) {
+  .boutique-blog__grid { grid-template-columns: 1fr; gap: 4rem; }
+}
+
+.boutique-blog-card {
+  text-decoration: none;
+  display: block;
+  group: hover;
+}
+
+.boutique-blog-card__image-wrapper {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  margin-bottom: 2.5rem;
+  border-radius: 2px;
+}
+
+.boutique-blog-card__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.boutique-blog-card:hover .boutique-blog-card__image {
+  transform: scale(1.08);
+}
+
+.boutique-blog-card__date {
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--clr-secondary);
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+  display: block;
+}
+
+.boutique-blog-card__heading {
+  font-family: var(--font-display) !important;
+  font-size: 1.8rem;
+  line-height: 1.3;
+  color: var(--clr-charcoal);
+  margin-bottom: 1.5rem;
+  transition: color 0.3s ease;
+}
+
+.boutique-blog-card:hover .boutique-blog-card__heading {
+  color: var(--clr-secondary);
+}
+
+.boutique-blog-card__excerpt {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--clr-mid);
+  margin-bottom: 2rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.boutique-blog-card__link {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--clr-charcoal);
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  transition: gap 0.3s ease;
+}
+
+.boutique-blog-card:hover .boutique-blog-card__link {
+  gap: 1.2rem;
+  color: var(--clr-secondary);
+}
+
+.boutique-blog-card__link svg {
+  width: 18px;
+  height: 18px;
+}
+</style>
+
+<div class="boutique-featured-blog">
+  <div class="boutique-blog__header">
+    <span class="boutique-blog__eyebrow">{{ section.settings.eyebrow }}</span>
+    <h2 class="boutique-blog__title">{{ section.settings.title }}</h2>
+  </div>
+
+  <div class="boutique-blog__grid">
+    {%- assign blog = blogs[section.settings.blog] -%}
+    
+    {%- if blog != blank and blog.articles_count > 0 -%}
+      {%- for article in blog.articles limit: section.settings.post_limit -%}
+        <a href="{{ article.url }}" class="boutique-blog-card">
+          <div class="boutique-blog-card__image-wrapper">
+            {%- if article.image -%}
+              {{ article.image | image_url: width: 800 | image_tag: class: 'boutique-blog-card__image', loading: 'lazy' }}
+            {%- else -%}
+              {{ 'image' | placeholder_svg_tag: 'boutique-blog-card__image' }}
+            {%- endif -%}
+          </div>
+          <span class="boutique-blog-card__date">{{ article.published_at | date: "%B %d, %Y" }}</span>
+          <h3 class="boutique-blog-card__heading">{{ article.title }}</h3>
+          <p class="boutique-blog-card__excerpt">{{ article.excerpt_or_content | strip_html | truncatewords: 30 }}</p>
+          <span class="boutique-blog-card__link">
+            Read Article
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </span>
+        </a>
+      {%- endfor -%}
+    {%- else -%}
+      {%- for i in (1..3) -%}
+        <div class="boutique-blog-card">
+          <div class="boutique-blog-card__image-wrapper">
+            {{ 'collection-' | append: i | placeholder_svg_tag: 'boutique-blog-card__image' }}
+          </div>
+          <span class="boutique-blog-card__date">May 14, 2026</span>
+          <h3 class="boutique-blog-card__heading">The Art of Curated Living: Vol. {{ i }}</h3>
+          <p class="boutique-blog-card__excerpt">Discover how intentional design and curated lifestyle pieces can transform your daily rituals into moments of pure inspiration.</p>
+          <span class="boutique-blog-card__link">
+            Read Article
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </span>
+        </div>
+      {%- endfor -%}
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Boutique Featured Blog",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "The Journal"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Editorial Stories"
+    },
+    {
+      "type": "blog",
+      "id": "blog",
+      "label": "Blog"
+    },
+    {
+      "type": "range",
+      "id": "post_limit",
+      "min": 2,
+      "max": 4,
+      "step": 1,
+      "default": 3,
+      "label": "Post Limit"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Boutique Featured Blog"
+    }
+  ]
+}
+{% endschema %}

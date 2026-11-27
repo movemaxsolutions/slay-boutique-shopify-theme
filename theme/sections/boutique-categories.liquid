@@ -1,0 +1,141 @@
+<style>
+.boutique-aesthetic-categories-wrapper {
+  position: relative;
+  padding: 8rem 3rem;
+  background-color: var(--clr-ivory);
+  overflow: hidden;
+}
+
+.boutique-aesthetic-categories__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+@media (max-width: 990px) {
+  .boutique-aesthetic-categories__grid { grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+}
+@media (max-width: 749px) {
+  .boutique-aesthetic-categories__grid { grid-template-columns: 1fr; gap: 1rem; }
+}
+
+.boutique-aesthetic-cat-card {
+  position: relative;
+  aspect-ratio: 1 / 1.1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  overflow: hidden;
+  transition: transform var(--transition-smooth), box-shadow var(--transition-smooth);
+}
+.boutique-aesthetic-cat-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.04);
+}
+
+.boutique-aesthetic-cat-card__bg {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  z-index: 1;
+  opacity: 0.15; /* Low opacity as requested */
+  transition: transform 0.8s ease, opacity 0.5s ease;
+}
+.boutique-aesthetic-cat-card:hover .boutique-aesthetic-cat-card__bg {
+  transform: scale(1.1);
+  opacity: 0.25;
+}
+.boutique-aesthetic-cat-card__bg img {
+  width: 100%; height: 100%; object-fit: cover;
+}
+
+.boutique-aesthetic-cat-card__content {
+  position: relative;
+  z-index: 5;
+  text-align: center;
+}
+
+.boutique-aesthetic-cat-card__script {
+  font-family: var(--font-script);
+  font-size: clamp(3rem, 4vw, 4.5rem);
+  color: var(--clr-secondary);
+  line-height: 1;
+  display: block;
+  margin-bottom: -1.2rem;
+  opacity: 0.8;
+}
+
+.boutique-aesthetic-cat-card__serif {
+  font-family: var(--font-display) !important;
+  font-size: clamp(1.8rem, 2.5vw, 2.5rem);
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  color: var(--clr-charcoal);
+  text-transform: uppercase;
+  display: block;
+}
+</style>
+
+<div class="boutique-aesthetic-categories-wrapper">
+  <div class="boutique-aesthetic-categories__grid">
+
+    {%- for block in section.blocks -%}
+      {%- assign bg_color = '' -%}
+      {%- case forloop.index0 -%}
+        {%- when 0 -%} {%- assign bg_color = '#EADED8' -%}
+        {%- when 1 -%} {%- assign bg_color = '#F5EFEA' -%}
+        {%- when 2 -%} {%- assign bg_color = '#EBE1DC' -%}
+        {%- when 3 -%} {%- assign bg_color = '#DFB5A0' -%}
+        {%- else -%}   {%- assign bg_color = '#F5EFEA' -%}
+      {%- endcase -%}
+
+      <a href="{{ block.settings.link }}" class="boutique-aesthetic-cat-card" style="background-color: {{ bg_color }};" {{ block.shopify_attributes }}>
+        <div class="boutique-aesthetic-cat-card__bg">
+          {%- if block.settings.image != blank -%}
+            {{ block.settings.image | image_url: width: 600 | image_tag: loading: 'lazy' }}
+          {%- else -%}
+             <img src="{{ 'boutique_cat_1.png' | asset_url }}" alt="Category Background">
+          {%- endif -%}
+        </div>
+        <div class="boutique-aesthetic-cat-card__content">
+          <span class="boutique-aesthetic-cat-card__script">{{ block.settings.script_text }}</span>
+          <span class="boutique-aesthetic-cat-card__serif">{{ block.settings.serif_text }}</span>
+        </div>
+      </a>
+    {%- endfor -%}
+
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Aesthetic Categories",
+  "tag": "section",
+  "max_blocks": 4,
+  "settings": [],
+  "blocks": [
+    {
+      "type": "category",
+      "name": "Category Block",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Background Image (Low Opacity)" },
+        { "type": "text", "id": "script_text", "label": "Script Text", "default": "shop" },
+        { "type": "text", "id": "serif_text", "label": "Serif Text", "default": "NEW" },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Aesthetic Categories",
+      "blocks": [
+        { "type": "category", "settings": { "script_text": "shop", "serif_text": "NEW" } },
+        { "type": "category", "settings": { "script_text": "best", "serif_text": "SELLERS" } },
+        { "type": "category", "settings": { "script_text": "on", "serif_text": "SALE" } },
+        { "type": "category", "settings": { "script_text": "gift", "serif_text": "IDEAS" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

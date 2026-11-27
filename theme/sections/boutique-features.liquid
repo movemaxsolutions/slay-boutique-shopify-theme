@@ -1,0 +1,47 @@
+<div class="boutique-features">
+  <div class="boutique-features__grid">
+
+    <div class="boutique-feature">
+      <div class="boutique-feature__icon">✦</div>
+      <div class="boutique-feature__title">{{ section.settings.feat1_title }}</div>
+      <div class="boutique-feature__text">{{ section.settings.feat1_text }}</div>
+    </div>
+
+    <div class="boutique-feature">
+      <div class="boutique-feature__icon">◈</div>
+      <div class="boutique-feature__title">{{ section.settings.feat2_title }}</div>
+      <div class="boutique-feature__text">{{ section.settings.feat2_text }}</div>
+    </div>
+
+    <div class="boutique-feature">
+      <div class="boutique-feature__icon">◇</div>
+      <div class="boutique-feature__title">{{ section.settings.feat3_title }}</div>
+      <div class="boutique-feature__text">{{ section.settings.feat3_text }}</div>
+    </div>
+
+    <div class="boutique-feature">
+      <div class="boutique-feature__icon">❋</div>
+      <div class="boutique-feature__title">{{ section.settings.feat4_title }}</div>
+      <div class="boutique-feature__text">{{ section.settings.feat4_text }}</div>
+    </div>
+
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Boutique Features",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "feat1_title", "label": "Feature 1 Title", "default": "Free Shipping" },
+    { "type": "text", "id": "feat1_text",  "label": "Feature 1 Text",  "default": "On all orders over $75" },
+    { "type": "text", "id": "feat2_title", "label": "Feature 2 Title", "default": "Easy Returns" },
+    { "type": "text", "id": "feat2_text",  "label": "Feature 2 Text",  "default": "30-day hassle-free returns" },
+    { "type": "text", "id": "feat3_title", "label": "Feature 3 Title", "default": "Secure Checkout" },
+    { "type": "text", "id": "feat3_text",  "label": "Feature 3 Text",  "default": "100% protected payments" },
+    { "type": "text", "id": "feat4_title", "label": "Feature 4 Title", "default": "Curated Quality" },
+    { "type": "text", "id": "feat4_text",  "label": "Feature 4 Text",  "default": "Handpicked by our editors" }
+  ],
+  "presets": [{ "name": "Boutique Features" }]
+}
+{% endschema %}

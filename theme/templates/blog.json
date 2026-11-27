@@ -1,0 +1,29 @@
+{
+  "sections": {
+    "banner": {
+      "type": "boutique-page-banner",
+      "settings": {
+        "eyebrow": "Style & Stories",
+        "title": "The Journal",
+        "subtitle": "Trend edits, styling guides, and the stories behind our curated collections.",
+        "bg_letter": "J",
+        "dark_bg": false,
+        "padding_top": 120,
+        "padding_bottom": 120
+      }
+    },
+    "main": {
+      "type": "main-blog",
+      "settings": {
+        "layout": "grid",
+        "show_image": true,
+        "image_height": "large",
+        "show_date": true,
+        "show_author": false,
+        "padding_top": 60,
+        "padding_bottom": 80
+      }
+    }
+  },
+  "order": ["banner", "main"]
+}

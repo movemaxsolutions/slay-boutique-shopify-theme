@@ -1,0 +1,107 @@
+<style>
+.boutique-icon-features {
+  padding: 8rem 3rem;
+  background-color: var(--clr-ivory);
+  border-top: 1px solid var(--clr-border);
+  border-bottom: 1px solid var(--clr-border);
+}
+
+.boutique-icon-features__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+@media (max-width: 990px) {
+  .boutique-icon-features__grid { grid-template-columns: repeat(2, 1fr); gap: 3rem; }
+}
+@media (max-width: 749px) {
+  .boutique-icon-features__grid { grid-template-columns: 1fr; gap: 3rem; text-align: center; }
+}
+
+.boutique-icon-feature {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.boutique-icon-feature__icon {
+  width: 40px;
+  height: 40px;
+  margin-bottom: 1.5rem;
+  color: var(--clr-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.boutique-icon-feature__icon svg {
+  width: 100%;
+  height: 100%;
+  stroke-width: 1px;
+}
+
+.boutique-icon-feature__title {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  color: var(--clr-charcoal);
+  margin-bottom: 0.8rem;
+}
+
+.boutique-icon-feature__text {
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  font-weight: 300;
+  line-height: 1.5;
+  color: var(--clr-mid);
+}
+</style>
+
+<div class="boutique-icon-features reveal-up">
+  <div class="boutique-icon-features__grid">
+    
+    <div class="boutique-icon-feature">
+      <div class="boutique-icon-feature__icon">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"></path></svg>
+      </div>
+      <h3 class="boutique-icon-feature__title">Free Global Shipping</h3>
+      <p class="boutique-icon-feature__text">Complimentary delivery on all orders over $200.</p>
+    </div>
+
+    <div class="boutique-icon-feature">
+      <div class="boutique-icon-feature__icon">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+      </div>
+      <h3 class="boutique-icon-feature__title">Easy Returns</h3>
+      <p class="boutique-icon-feature__text">30-day return policy for a full refund or exchange.</p>
+    </div>
+
+    <div class="boutique-icon-feature">
+      <div class="boutique-icon-feature__icon">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+      </div>
+      <h3 class="boutique-icon-feature__title">Sustainable Focus</h3>
+      <p class="boutique-icon-feature__text">Ethically sourced materials and carbon neutral shipping.</p>
+    </div>
+
+    <div class="boutique-icon-feature">
+      <div class="boutique-icon-feature__icon">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+      </div>
+      <h3 class="boutique-icon-feature__title">Secure Checkout</h3>
+      <p class="boutique-icon-feature__text">Your payment information is processed securely.</p>
+    </div>
+
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Minimal Icons",
+  "tag": "section",
+  "presets": [{ "name": "Minimal Icons" }]
+}
+{% endschema %}

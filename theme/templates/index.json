@@ -1,0 +1,105 @@
+{
+  "sections": {
+    "boutique_hero_slider": {
+      "type": "boutique-hero-slider",
+      "blocks": {
+        "s1": { "type": "slide", "settings": { "heading": "SS 2026\nCOLLECTION", "eyebrow": "the new edit" } },
+        "s2": { "type": "slide", "settings": { "heading": "THE SILK\nEDIT", "eyebrow": "luxurious" } }
+      },
+      "block_order": ["s1", "s2"],
+      "settings": {}
+    },
+    "boutique_marquee": {
+      "type": "boutique-marquee",
+      "settings": {}
+    },
+    "boutique_categories": {
+      "type": "boutique-categories",
+      "blocks": {
+        "cat1": { "type": "category", "settings": { "script_text": "shop", "serif_text": "NEW" } },
+        "cat2": { "type": "category", "settings": { "script_text": "best", "serif_text": "SELLERS" } },
+        "cat3": { "type": "category", "settings": { "script_text": "on", "serif_text": "SALE" } },
+        "cat4": { "type": "category", "settings": { "script_text": "gift", "serif_text": "IDEAS" } }
+      },
+      "block_order": ["cat1", "cat2", "cat3", "cat4"],
+      "settings": {}
+    },
+    "featured_collection": {
+      "type": "featured-collection",
+      "settings": {
+        "title": "New Arrivals",
+        "heading_size": "h2",
+        "collection": "all",
+        "products_to_show": 8,
+        "columns_desktop": 4,
+        "color_scheme": "scheme-1",
+        "show_view_all": true,
+        "swipe_on_mobile": true,
+        "image_ratio": "portrait",
+        "show_secondary_image": true,
+        "show_vendor": false,
+        "show_rating": false,
+        "columns_mobile": "2",
+        "padding_top": 80,
+        "padding_bottom": 80
+      }
+    },
+    "boutique_press": {
+      "type": "boutique-press",
+      "blocks": {
+        "l1": { "type": "logo", "settings": { "text": "VOGUE" } },
+        "l2": { "type": "logo", "settings": { "text": "ELLE" } },
+        "l3": { "type": "logo", "settings": { "text": "HARPER'S BAZAAR" } },
+        "l4": { "type": "logo", "settings": { "text": "KINFOLK" } }
+      },
+      "block_order": ["l1", "l2", "l3", "l4"],
+      "settings": {}
+    },
+    "boutique_icon_features": {
+      "type": "boutique-icon-features",
+      "settings": {}
+    },
+    "boutique_testimonials": {
+      "type": "boutique-testimonials",
+      "blocks": {
+        "t1": { "type": "testimonial", "settings": { "author": "Elena R.", "text": "Every piece I order feels like a work of art. The attention to detail is unmatched." } },
+        "t2": { "type": "testimonial", "settings": { "author": "Sophie T.", "text": "Finally, a brand that understands true luxury and ethical craftsmanship. I am obsessed." } },
+        "t3": { "type": "testimonial", "settings": { "author": "Claire J.", "text": "The packaging, the fit, the fabric—everything is simply perfect. My new favorite boutique." } }
+      },
+      "block_order": ["t1", "t2", "t3"],
+      "settings": {}
+    },
+    "boutique_newsletter": {
+      "type": "boutique-newsletter",
+      "settings": {}
+    },
+    "boutique_image_text": {
+      "type": "boutique-image-text",
+      "settings": {}
+    },
+    "boutique_about": {
+      "type": "boutique-about",
+      "settings": {}
+    },
+    "boutique_featured_blog": {
+      "type": "boutique-featured-blog",
+      "settings": {
+        "eyebrow": "The Journal",
+        "title": "Editorial Stories"
+      }
+    }
+  },
+  "order": [
+    "boutique_hero_slider",
+    "boutique_press",
+    "boutique_marquee",
+    "boutique_categories",
+    "boutique_icon_features",
+    "featured_collection",
+    "boutique_featured_blog",
+    "boutique_testimonials",
+    "boutique_newsletter",
+    "boutique_image_text",
+    "boutique_about"
+  ]
+}

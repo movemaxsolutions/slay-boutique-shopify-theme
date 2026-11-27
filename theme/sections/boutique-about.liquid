@@ -1,0 +1,146 @@
+<style>
+.boutique-about-wrapper {
+  position: relative;
+  padding: 12rem 3rem;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.boutique-about__section-bg {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  object-fit: cover;
+  z-index: 1;
+  opacity: 0.25; /* Low opacity matching categories section */
+  pointer-events: none;
+}
+.boutique-about__overlay {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: linear-gradient(135deg, var(--clr-ivory) 0%, var(--clr-cream) 100%);
+  z-index: 0;
+}
+
+.boutique-about__container {
+  position: relative;
+  z-index: 2;
+  max-width: 1200px;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow: 0 30px 60px rgba(0,0,0,0.08);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  overflow: hidden;
+  border-radius: 4px;
+}
+
+@media (max-width: 990px) {
+  .boutique-about__container { grid-template-columns: 1fr; }
+}
+
+.boutique-about__content {
+  padding: 8rem 6rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+}
+@media (max-width: 990px) {
+  .boutique-about__content { padding: 5rem 3rem; }
+}
+
+.boutique-about__script-accent {
+  font-family: var(--font-script);
+  font-size: 5rem;
+  color: var(--clr-secondary);
+  line-height: 0.5;
+  margin-bottom: 2rem;
+  display: block;
+}
+
+.boutique-about__title {
+  font-family: var(--font-display) !important;
+  font-size: clamp(3.5rem, 5vw, 5rem);
+  font-weight: 300; line-height: 1.1;
+  color: var(--clr-charcoal);
+  margin-bottom: 3rem;
+}
+
+.boutique-about__text {
+  font-family: var(--font-body);
+  font-size: 1.15rem; font-weight: 300;
+  line-height: 1.8; color: var(--clr-mid);
+  margin-bottom: 2rem;
+}
+
+.boutique-about__image {
+  position: relative;
+  min-height: 500px;
+  overflow: hidden;
+}
+.boutique-about__image img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform 10s ease;
+}
+.boutique-about__container:hover .boutique-about__image img {
+  transform: scale(1.05);
+}
+
+.boutique-about__signature {
+  font-family: var(--font-script);
+  font-size: 3.5rem;
+  color: var(--clr-charcoal);
+  margin-top: 3rem;
+  display: block;
+  opacity: 0.8;
+}
+</style>
+
+<div class="boutique-about-wrapper reveal-up">
+  <div class="boutique-about__overlay"></div>
+  
+  {%- if section.settings.bg_image != blank -%}
+    {{ section.settings.bg_image | image_url: width: 2000 | image_tag: class: 'boutique-about__section-bg' }}
+  {%- else -%}
+    <img src="{{ 'boutique_story.png' | asset_url }}" alt="Background" class="boutique-about__section-bg">
+  {%- endif -%}
+
+  <div class="boutique-about__container">
+    <div class="boutique-about__content">
+      <span class="boutique-about__script-accent">{{ section.settings.eyebrow }}</span>
+      <h2 class="boutique-about__title">{{ section.settings.title }}</h2>
+      <div class="boutique-about__text">
+        {{ section.settings.text }}
+      </div>
+      <span class="boutique-about__signature">{{ section.settings.signature }}</span>
+    </div>
+    <div class="boutique-about__image">
+      {%- if section.settings.image != blank -%}
+        {{ section.settings.image | image_url: width: 1000 | image_tag: loading: 'lazy' }}
+      {%- else -%}
+        <img src="{{ 'boutique_highlight.png' | asset_url }}" alt="About" style="width: 100%; height: 100%; object-fit: cover;">
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Boutique About Glass",
+  "tag": "section",
+  "settings": [
+    { "type": "image_picker", "id": "bg_image", "label": "Background Image" },
+    { "type": "image_picker", "id": "image", "label": "Side Image" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "our story" },
+    { "type": "text", "id": "title", "label": "Title", "default": "Redefining Luxury" },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>We believe that true style is effortless, and quality should never be compromised. Each piece in our collection is curated with intention—focusing on timeless silhouettes, premium fabrics, and ethical craftsmanship.</p>" },
+    { "type": "text", "id": "signature", "label": "Signature", "default": "The SLAY Team" }
+  ],
+  "presets": [{ "name": "Boutique About Glass" }]
+}
+{% endschema %}

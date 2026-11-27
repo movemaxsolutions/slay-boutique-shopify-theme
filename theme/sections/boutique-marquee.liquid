@@ -1,0 +1,18 @@
+<div class="boutique-marquee">
+  <div class="boutique-marquee__track">
+    {%- assign items = "New Arrivals,Free Shipping Over $75,Curated Picks,Easy Returns,Sustainably Made,New Arrivals,Free Shipping Over $75,Curated Picks,Easy Returns,Sustainably Made,New Arrivals,Free Shipping Over $75,Curated Picks,Easy Returns,Sustainably Made,New Arrivals,Free Shipping Over $75,Curated Picks,Easy Returns,Sustainably Made" | split: "," -%}
+    {%- for item in items -%}
+      <span class="boutique-marquee__item">{{ item }}</span>
+      <span class="boutique-marquee__item boutique-marquee__dot">✦</span>
+    {%- endfor -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Boutique Marquee",
+  "tag": "section",
+  "settings": [],
+  "presets": [{ "name": "Boutique Marquee" }]
+}
+{% endschema %}

@@ -1,0 +1,204 @@
+<style>
+.boutique-testimonials-wrapper {
+  position: relative;
+  padding: 12rem 3rem;
+  background-color: var(--clr-cream);
+  overflow: hidden;
+}
+
+.boutique-testimonials__badge {
+  position: absolute;
+  top: 6rem;
+  left: 10%;
+  width: 120px;
+  height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 5;
+}
+.boutique-testimonials__badge svg {
+  width: 100%;
+  height: 100%;
+  animation: rotate-slow 20s linear infinite;
+  fill: var(--clr-charcoal);
+  opacity: 0.8;
+}
+.boutique-testimonials__badge-star {
+  position: absolute;
+  width: 25px;
+  height: 25px;
+  color: var(--clr-secondary);
+}
+
+.boutique-testimonials__sparkle {
+  position: absolute;
+  color: var(--clr-secondary);
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+.boutique-testimonials__header {
+  text-align: center;
+  margin-bottom: 8rem;
+  position: relative;
+  z-index: 2;
+}
+.boutique-testimonials__eyebrow {
+  font-family: var(--font-script);
+  font-size: 3.5rem;
+  color: var(--clr-secondary);
+  line-height: 0.5;
+  margin-bottom: 1.5rem;
+  display: block;
+}
+.boutique-testimonials__title {
+  font-family: var(--font-display) !important;
+  font-size: clamp(4rem, 6vw, 6rem);
+  font-weight: 400;
+  color: var(--clr-charcoal);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.boutique-testimonials__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6rem;
+  max-width: 1400px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+@media (max-width: 990px) {
+  .boutique-testimonials__grid { grid-template-columns: 1fr; gap: 5rem; max-width: 600px; }
+  .boutique-testimonials__badge { display: none; }
+}
+
+.boutique-testimonial {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.boutique-testimonial__stars {
+  color: var(--clr-secondary);
+  font-size: 1.6rem;
+  letter-spacing: 0.3rem;
+  margin-bottom: 2.5rem;
+}
+
+.boutique-testimonial__text {
+  font-family: var(--font-body);
+  font-size: 1.15rem;
+  font-weight: 300;
+  line-height: 1.8;
+  color: var(--clr-charcoal);
+  margin-bottom: 3.5rem;
+}
+
+.boutique-testimonial__author {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--clr-secondary);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.boutique-testimonial__author::before {
+  content: '-';
+}
+
+@keyframes rotate-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+</style>
+
+<div class="boutique-testimonials-wrapper reveal-up">
+  <!-- Circular Badge -->
+  <div class="boutique-testimonials__badge">
+    <svg viewBox="0 0 100 100">
+      <path id="circlePath" d="M 50, 50 m -37, 0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0" fill="none" />
+      <text font-family="var(--font-body)" font-size="9" letter-spacing="4">
+        <textPath xlink:href="#circlePath">REVIEWS REVIEWS REVIEWS </textPath>
+      </text>
+    </svg>
+    <div class="boutique-testimonials__badge-star">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0l3 9h9l-7 5 3 10-8-6-8 6 3-10-7-5h9z"/></svg>
+    </div>
+  </div>
+
+  <!-- Sparkles -->
+  <svg class="boutique-testimonials__sparkle" style="top: 20%; right: 15%; width: 30px;" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0l3 9h9l-7 5 3 10-8-6-8 6 3-10-7-5h9z"/></svg>
+  <svg class="boutique-testimonials__sparkle" style="bottom: 10%; left: 20%; width: 20px;" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0l3 9h9l-7 5 3 10-8-6-8 6 3-10-7-5h9z"/></svg>
+
+  <div class="boutique-testimonials__header">
+    <span class="boutique-testimonials__eyebrow">read the</span>
+    <h2 class="boutique-testimonials__title">{{ section.settings.title }}</h2>
+  </div>
+
+  <div class="boutique-testimonials__grid">
+    {%- for block in section.blocks -%}
+      <div class="boutique-testimonial" {{ block.shopify_attributes }}>
+        <div class="boutique-testimonial__stars">
+          {%- for i in (1..block.settings.stars) -%}★{%- endfor -%}
+        </div>
+        <p class="boutique-testimonial__text">{{ block.settings.text }}</p>
+        <p class="boutique-testimonial__author">{{ block.settings.author }}</p>
+      </div>
+    {%- endfor -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Boutique Testimonials",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Title", "default": "REVIEWS" }
+  ],
+  "blocks": [
+    {
+      "type": "testimonial",
+      "name": "Testimonial",
+      "limit": 3,
+      "settings": [
+        {
+          "type": "range",
+          "id": "stars",
+          "label": "Stars",
+          "min": 1, "max": 5, "step": 1,
+          "default": 5
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Quote",
+          "default": "Here is a space for a lovely review from one of your customers. Use comments from your Instagram or kind words from friends and family!"
+        },
+        {
+          "type": "text",
+          "id": "author",
+          "label": "Author",
+          "default": "Customer Name"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Boutique Testimonials",
+      "blocks": [
+        { "type": "testimonial", "settings": { "author": "Customer Name" } },
+        { "type": "testimonial", "settings": { "author": "Customer Name" } },
+        { "type": "testimonial", "settings": { "author": "Customer Name" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

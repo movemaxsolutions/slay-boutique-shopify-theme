@@ -1,0 +1,95 @@
+<style>
+.boutique-press {
+  padding: 6rem 3rem;
+  background-color: var(--clr-ivory);
+  text-align: center;
+  border-top: 1px solid var(--clr-border);
+}
+
+.boutique-press__eyebrow {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 400;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--clr-secondary);
+  margin-bottom: 3rem;
+}
+
+.boutique-press__logos {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6rem;
+  opacity: 0.7;
+}
+@media (max-width: 749px) {
+  .boutique-press__logos { gap: 3rem; }
+}
+
+.boutique-press__logo {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  font-weight: 300;
+  letter-spacing: 0.1em;
+  color: var(--clr-charcoal);
+  text-transform: uppercase;
+  transition: opacity var(--transition-fast);
+}
+.boutique-press__logo:hover {
+  opacity: 1;
+  color: var(--clr-secondary);
+}
+</style>
+
+<div class="boutique-press reveal-up">
+  <p class="boutique-press__eyebrow">{{ section.settings.title }}</p>
+  <div class="boutique-press__logos">
+    {%- for block in section.blocks -%}
+      <div class="boutique-press__logo" {{ block.shopify_attributes }}>
+        {{ block.settings.text }}
+      </div>
+    {%- endfor -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Press Logos",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "As Featured In"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "logo",
+      "name": "Text Logo",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Logo Text",
+          "default": "VOGUE"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Press Logos",
+      "blocks": [
+        { "type": "logo", "settings": { "text": "VOGUE" } },
+        { "type": "logo", "settings": { "text": "ELLE" } },
+        { "type": "logo", "settings": { "text": "HARPER'S BAZAAR" } },
+        { "type": "logo", "settings": { "text": "KINFOLK" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,27 @@
+{
+  "sections": {
+    "banner": {
+      "type": "boutique-page-banner",
+      "settings": {
+        "eyebrow": "Let's Talk",
+        "title": "Contact",
+        "subtitle": "We respond to every message within 24 hours — because great service is part of the experience.",
+        "bg_letter": "C",
+        "dark_bg": false,
+        "padding_top": 120,
+        "padding_bottom": 120
+      }
+    },
+    "contact": {
+      "type": "boutique-contact",
+      "settings": {
+        "heading": "We'd love to hear from you",
+        "subtext": "Whether you have a question about an order, need styling advice, or just want to say hello — our team is here.",
+        "email": "hello@slay.com",
+        "response_time": "Within 24 hours",
+        "hours": "Mon – Fri, 9am – 6pm EST"
+      }
+    }
+  },
+  "order": ["banner", "contact"]
+}

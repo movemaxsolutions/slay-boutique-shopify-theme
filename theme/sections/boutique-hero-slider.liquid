@@ -1,0 +1,353 @@
+<style>
+  .boutique-hero-collage {
+    position: relative;
+    width: 100%;
+    background-color: var(--clr-sand); /* Matching Footer Background */
+    overflow: hidden;
+    padding: 0 0 6rem;
+  }
+
+  .boutique-collage-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    position: relative;
+    min-height: 650px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .boutique-collage-slide {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .boutique-collage-slide.is-active {
+    opacity: 1;
+    visibility: visible;
+    z-index: 2;
+  }
+
+  /* Layout Elements */
+  .collage-layout {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    grid-template-rows: repeat(12, 1fr);
+    width: 100%;
+    height: 100%;
+    padding: 0 4rem;
+  }
+
+  /* Image Items */
+  .collage-img {
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+    transition: transform 6s ease-out;
+  }
+  .is-active .collage-img { transform: scale(1); }
+  
+  .collage-img img {
+    width: 100%; height: 100%; object-fit: cover;
+    display: block;
+  }
+
+  /* Image 1: Main Editorial (Arch or Square) */
+  .collage-img--1 {
+    grid-column: 5 / 9;
+    grid-row: 1 / 11;
+    z-index: 2;
+    border-radius: 400px 400px 0 0; /* Elegant Arch */
+  }
+
+  /* Image 2: Side Accent */
+  .collage-img--2 {
+    grid-column: 9 / 12;
+    grid-row: 4 / 9;
+    z-index: 1;
+    transform: translateX(-20%);
+  }
+
+  /* Image 3: Bottom Accent */
+  .collage-img--3 {
+    grid-column: 2 / 5;
+    grid-row: 5 / 10;
+    z-index: 3;
+    transform: translateY(10%);
+  }
+
+  /* Text Content */
+  .collage-content {
+    position: absolute;
+    z-index: 10;
+    text-align: center;
+    width: 100%;
+    pointer-events: none;
+  }
+
+  .collage-content__inner {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(10px);
+    padding: 3rem 5rem;
+    pointer-events: auto;
+    border: 1px solid rgba(255,255,255,0.3);
+  }
+
+  .collage-eyebrow {
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--clr-charcoal);
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .collage-heading {
+    font-family: var(--font-display) !important;
+    font-size: clamp(3rem, 6vw, 6rem);
+    font-weight: 300;
+    line-height: 1;
+    color: var(--clr-charcoal);
+    margin: 0.5rem 0 1.5rem;
+    text-transform: uppercase;
+  }
+
+  .collage-script {
+    font-family: var(--font-script);
+    font-size: 3.5rem;
+    color: var(--clr-secondary);
+    display: block;
+    margin-top: -1rem;
+    margin-bottom: 2rem;
+  }
+
+  .collage-btn {
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 1rem 3rem;
+    border: 1px solid var(--clr-charcoal);
+    color: var(--clr-charcoal);
+    text-decoration: none;
+    transition: all 0.3s ease;
+    display: inline-block;
+  }
+  .collage-btn:hover {
+    background-color: var(--clr-charcoal);
+    color: var(--clr-ivory);
+  }
+
+  /* Badge */
+  .collage-badge {
+    position: absolute;
+    bottom: 10%;
+    right: 15%;
+    width: 120px;
+    height: 120px;
+    z-index: 15;
+    animation: rotateSlow 20s linear infinite;
+  }
+
+  @keyframes rotateSlow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  .collage-badge svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  /* Navigation */
+  .collage-nav {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 2rem;
+    z-index: 20;
+  }
+
+  .collage-nav__btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0.5rem;
+    color: var(--clr-charcoal);
+    transition: opacity 0.3s;
+  }
+  .collage-nav__btn:hover { opacity: 0.5; }
+  .collage-nav__btn svg { width: 40px; height: 12px; }
+
+  @media (max-width: 990px) {
+    .boutique-collage-container { min-height: 500px; }
+    .collage-layout { padding: 0 1rem; }
+    .collage-img--1 { grid-column: 2 / 12; }
+    .collage-img--2, .collage-img--3 { display: none; }
+    .collage-content__inner { padding: 2rem; width: 90%; }
+    .collage-badge { display: none; }
+  }
+</style>
+
+<div class="boutique-hero-collage" id="CollageSlider-{{ section.id }}" data-autoplay="{{ section.settings.autoplay }}" data-speed="{{ section.settings.speed }}">
+  <div class="boutique-collage-container">
+    {%- for block in section.blocks -%}
+      <div class="boutique-collage-slide {% if forloop.first %}is-active{% endif %}" data-index="{{ forloop.index0 }}">
+        <div class="collage-layout">
+          <!-- Main Image -->
+          <div class="collage-img collage-img--1">
+            {%- if block.settings.image_1 != blank -%}
+              {{ block.settings.image_1 | image_url: width: 1000 | image_tag: loading: 'eager' }}
+            {%- else -%}
+              <img src="{{ 'boutique_hero.png' | asset_url }}" alt="Slide Main">
+            {%- endif -%}
+          </div>
+
+          <!-- Side Accent Image -->
+          <div class="collage-img collage-img--2">
+            {%- if block.settings.image_2 != blank -%}
+              {{ block.settings.image_2 | image_url: width: 600 | image_tag: loading: 'lazy' }}
+            {%- else -%}
+              <img src="{{ 'boutique_cat_1.png' | asset_url }}" alt="Slide Accent">
+            {%- endif -%}
+          </div>
+
+          <!-- Bottom Accent Image -->
+          <div class="collage-img collage-img--3">
+            {%- if block.settings.image_3 != blank -%}
+              {{ block.settings.image_3 | image_url: width: 600 | image_tag: loading: 'lazy' }}
+            {%- else -%}
+              <img src="{{ 'boutique_cat_2.png' | asset_url }}" alt="Slide Accent">
+            {%- endif -%}
+          </div>
+        </div>
+
+        <div class="collage-content">
+          <div class="collage-content__inner">
+            {%- if block.settings.eyebrow != blank -%}
+              <span class="collage-eyebrow">{{ block.settings.eyebrow }}</span>
+            {%- endif -%}
+            
+            {%- if block.settings.heading != blank -%}
+              <h2 class="collage-heading">{{ block.settings.heading }}</h2>
+            {%- endif -%}
+
+            {%- if block.settings.script_accent != blank -%}
+              <span class="collage-script">{{ block.settings.script_accent }}</span>
+            {%- endif -%}
+            
+            {%- if block.settings.btn_label != blank -%}
+              <a href="{{ block.settings.btn_link }}" class="collage-btn">{{ block.settings.btn_label }}</a>
+            {%- endif -%}
+          </div>
+        </div>
+
+        <div class="collage-badge">
+          <svg viewBox="0 0 100 100">
+            <path id="badgePath-{{ forloop.index }}" d="M 50, 50 m -37, 0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0" fill="transparent"/>
+            <text font-family="var(--font-body)" font-size="10" letter-spacing="2">
+              <textPath href="#badgePath-{{ forloop.index }}">NEW NEW NEW • ARRIVALS • NEW NEW NEW • </textPath>
+            </text>
+          </svg>
+        </div>
+      </div>
+    {%- endfor -%}
+
+    <div class="collage-nav">
+      <button class="collage-nav__btn collage-nav--prev" aria-label="Previous">
+        <svg viewBox="0 0 100 20" fill="none" stroke="currentColor"><path d="M0 10H100 M20 0L0 10L20 20"/></svg>
+      </button>
+      <button class="collage-nav__btn collage-nav--next" aria-label="Next">
+        <svg viewBox="0 0 100 20" fill="none" stroke="currentColor"><path d="M0 10H100 M80 0L100 10L80 20"/></svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const container = document.getElementById('CollageSlider-{{ section.id }}');
+  if (!container) return;
+
+  const slides = container.querySelectorAll('.boutique-collage-slide');
+  const prevBtn = container.querySelector('.collage-nav--prev');
+  const nextBtn = container.querySelector('.collage-nav--next');
+  
+  let currentIndex = 0;
+  const totalSlides = slides.length;
+  let interval;
+
+  function goToSlide(index) {
+    slides[currentIndex].classList.remove('is-active');
+    currentIndex = (index + totalSlides) % totalSlides;
+    slides[currentIndex].classList.add('is-active');
+  }
+
+  if (prevBtn) prevBtn.addEventListener('click', () => { goToSlide(currentIndex - 1); resetAutoplay(); });
+  if (nextBtn) nextBtn.addEventListener('click', () => { goToSlide(currentIndex + 1); resetAutoplay(); });
+
+  const speed = parseInt(container.dataset.speed) * 1000 || 5000;
+  const autoplay = container.dataset.autoplay === 'true';
+
+  function startAutoplay() {
+    if (autoplay && totalSlides > 1) {
+      interval = setInterval(() => goToSlide(currentIndex + 1), speed);
+    }
+  }
+
+  function resetAutoplay() {
+    clearInterval(interval);
+    startAutoplay();
+  }
+
+  startAutoplay();
+});
+</script>
+
+{% schema %}
+{
+  "name": "Boutique Collage Slider",
+  "tag": "section",
+  "settings": [
+    { "type": "checkbox", "id": "autoplay", "label": "Auto-rotate", "default": true },
+    { "type": "range", "id": "speed", "label": "Speed (sec)", "min": 3, "max": 10, "default": 5 }
+  ],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Slide",
+      "settings": [
+        { "type": "image_picker", "id": "image_1", "label": "Main Editorial Image" },
+        { "type": "image_picker", "id": "image_2", "label": "Accent Image 1" },
+        { "type": "image_picker", "id": "image_3", "label": "Accent Image 2" },
+        { "type": "text", "id": "eyebrow", "label": "Eyebrow Text", "default": "SHOP THE NEW" },
+        { "type": "text", "id": "heading", "label": "Main Heading", "default": "KARMA" },
+        { "type": "text", "id": "script_accent", "label": "Script Accent", "default": "Collection" },
+        { "type": "text", "id": "btn_label", "label": "Button Label", "default": "SHOP NOW" },
+        { "type": "url", "id": "btn_link", "label": "Button Link" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Boutique Collage Slider",
+      "blocks": [
+        { "type": "slide", "settings": { "heading": "KARMA", "script_accent": "Collection" } },
+        { "type": "slide", "settings": { "heading": "SALES", "script_accent": "What's on" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

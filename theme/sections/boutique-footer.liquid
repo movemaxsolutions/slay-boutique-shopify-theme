@@ -1,0 +1,271 @@
+<style>
+.boutique-footer {
+  background-color: {{ section.settings.bg_color | default: 'var(--clr-sand)' }};
+  color: {{ section.settings.text_color | default: 'var(--clr-charcoal)' }};
+  font-family: var(--font-body);
+  padding-top: 8rem;
+}
+
+.boutique-footer__container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 3rem;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 6rem;
+}
+@media (max-width: 990px) {
+  .boutique-footer__container { grid-template-columns: 1fr 1fr; gap: 4rem; }
+}
+@media (max-width: 749px) {
+  .boutique-footer__container { grid-template-columns: 1fr; gap: 3rem; padding: 0 2rem; }
+}
+
+/* Left Col - Logo & Subscribe */
+.boutique-footer__brand {
+  max-width: 450px;
+}
+.boutique-footer__logo-block {
+  margin-bottom: 2.5rem;
+  color: var(--clr-charcoal);
+}
+.footer-icon-logo {
+  width: 100%;
+  max-width: 200px;
+  height: auto;
+}
+.boutique-footer__text {
+  font-size: 1.2rem;
+  line-height: 1.8;
+  color: var(--clr-charcoal);
+  font-weight: 400;
+  margin-bottom: 4rem;
+}
+
+.boutique-footer__heading {
+  font-family: var(--font-display) !important;
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--clr-charcoal);
+  margin-bottom: 2.5rem;
+}
+
+/* Luxury Input */
+.boutique-footer__subscribe-form {
+  position: relative;
+  display: flex;
+  border-bottom: 1px solid rgba(0,0,0,0.5);
+  padding-bottom: 0.5rem;
+  transition: border-color 0.4s ease;
+}
+.boutique-footer__subscribe-form:hover, .boutique-footer__subscribe-form:focus-within {
+  border-color: var(--clr-charcoal);
+}
+.boutique-footer__subscribe-input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  font-family: var(--font-body);
+  font-size: 1.2rem;
+  color: var(--clr-charcoal);
+  outline: none;
+  padding: 0.5rem 0;
+}
+.boutique-footer__subscribe-input::placeholder {
+  color: var(--clr-charcoal);
+  opacity: 0.7;
+  font-style: italic;
+  font-family: var(--font-script);
+  font-size: 1.6rem;
+}
+.boutique-footer__subscribe-btn {
+  background: none;
+  border: none;
+  color: var(--clr-charcoal);
+  cursor: pointer;
+  padding: 0 0.5rem;
+  transition: color 0.3s;
+  display: flex;
+  align-items: center;
+}
+.boutique-footer__subscribe-btn:hover {
+  color: var(--clr-secondary);
+}
+
+/* Links Columns */
+.boutique-footer__links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.boutique-footer__links li {
+  margin-bottom: 1.5rem;
+}
+.boutique-footer__links a {
+  text-decoration: none;
+  color: var(--clr-charcoal);
+  font-size: 1.2rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  opacity: 1;
+  transition: color var(--transition-fast), padding-left var(--transition-fast);
+  display: inline-block;
+}
+.boutique-footer__links a:hover {
+  color: var(--clr-secondary);
+  padding-left: 8px;
+}
+
+/* Bottom Bar & Socials */
+.boutique-footer__bottom {
+  margin-top: 6rem;
+  border-top: 1px solid rgba(0,0,0,0.2);
+  padding: 3rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1400px;
+  margin-left: auto;
+  margin-right: auto;
+}
+@media (max-width: 749px) {
+  .boutique-footer__bottom { flex-direction: column-reverse; gap: 3rem; padding: 2rem; text-align: center; }
+}
+
+.boutique-footer__copyright {
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--clr-charcoal);
+}
+
+/* Luxury Social Icons - Thin Stroke */
+.boutique-footer__social {
+  display: flex;
+  gap: 1.2rem;
+}
+.boutique-footer__social a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 55px;
+  height: 55px;
+  border: 1px solid rgba(0,0,0,0.3);
+  border-radius: 50%;
+  color: var(--clr-charcoal);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.boutique-footer__social a:hover {
+  border-color: var(--clr-secondary);
+  background-color: var(--clr-secondary);
+  color: var(--clr-ivory);
+  transform: translateY(-5px);
+}
+.boutique-footer__social svg {
+  width: 24px; height: 24px; 
+}
+</style>
+
+<footer class="boutique-footer">
+  <div class="boutique-footer__container">
+    
+    <!-- Left Col: Brand & Subscribe -->
+    <div class="boutique-footer__brand">
+      <div class="boutique-footer__logo-block">
+        {%- if section.settings.logo_image != blank -%}
+          {{ section.settings.logo_image | image_url: width: 400 | image_tag: class: 'footer-icon-logo', style: 'max-width: 200px; height: auto;' }}
+        {%- else -%}
+          {% render 'icon-logo', class: 'footer-icon-logo' %}
+        {%- endif -%}
+      </div>
+      <p class="boutique-footer__text">
+        {{ section.settings.brand_text | default: 'Elevating the everyday through curated, high-end lifestyle essentials. Discover pieces designed to transform your aesthetic and define your space.' }}
+      </p>
+
+      <div class="boutique-footer__subscribe">
+        <form class="boutique-footer__subscribe-form" onsubmit="event.preventDefault();">
+          <input type="email" placeholder="Join the list..." class="boutique-footer__subscribe-input" required>
+          <button type="submit" class="boutique-footer__subscribe-btn" aria-label="Subscribe">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Col 2 -->
+    <div>
+      <h4 class="boutique-footer__heading">Explore</h4>
+      <ul class="boutique-footer__links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/pages/about">The Brand</a></li>
+        <li><a href="/collections/all">Collections</a></li>
+        <li><a href="/pages/journal">Journal</a></li>
+        <li><a href="/pages/contact">Contact</a></li>
+      </ul>
+    </div>
+
+    <!-- Col 3 -->
+    <div>
+      <h4 class="boutique-footer__heading">Policies</h4>
+      <ul class="boutique-footer__links">
+        <li><a href="/pages/faq">FAQ</a></li>
+        <li><a href="/pages/shipping">Shipping Information</a></li>
+        <li><a href="/pages/refund-policy">Returns & Exchanges</a></li>
+        <li><a href="/policies/privacy-policy">Privacy Policy</a></li>
+        <li><a href="/policies/terms-of-service">Terms of Service</a></li>
+      </ul>
+    </div>
+
+  </div>
+
+  <div class="boutique-footer__bottom">
+    <div class="boutique-footer__copyright">
+      COPYRIGHT © 2026 {{ shop.name | upcase }} — ALL RIGHTS RESERVED
+    </div>
+
+    <div class="boutique-footer__social">
+      <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg></a>
+      <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"></path></svg></a>
+      <a href="#" aria-label="Pinterest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2C6.48 2 2 6.48 2 12c0 4.25 2.65 7.9 6.44 9.32-.09-.78-.17-1.99.03-2.85.19-.82 1.23-5.22 1.23-5.22s-.31-.62-.31-1.54c0-1.44.84-2.52 1.88-2.52.88 0 1.3.66 1.3 1.46 0 .88-.56 2.2-.85 3.42-.24 1.02.51 1.85 1.51 1.85 1.81 0 3.2-1.9 3.2-4.66 0-2.45-1.76-4.16-4.28-4.16-2.93 0-4.65 2.2-4.65 4.54 0 .88.34 1.83.76 2.34.08.1.1.2.07.3-.09.38-.3 1.22-.34 1.4-.05.21-.18.26-.4.15-1.48-.7-2.41-2.9-2.41-4.67 0-3.8 2.76-7.3 7.98-7.3 4.19 0 7.45 2.98 7.45 6.96 0 4.16-2.62 7.5-6.26 7.5-1.22 0-2.37-.64-2.76-1.39l-.75 2.87c-.27 1.04-1.01 2.34-1.51 3.13C10.05 23.8 11.01 24 12 24c5.52 0 10-4.48 10-10S17.52 2 12 2z" stroke="none" fill="currentColor"></path></svg></a>
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Boutique Footer",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo_image",
+      "label": "Custom Logo Image",
+      "info": "Overrides the default SVG logo if selected."
+    },
+    {
+      "type": "textarea",
+      "id": "brand_text",
+      "label": "Brand Description Text",
+      "default": "Elevating the everyday through curated, high-end lifestyle essentials. Discover pieces designed to transform your aesthetic and define your space."
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Footer Background Color",
+      "default": "#F2E4DC"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Footer Text Color",
+      "default": "#222222"
+    }
+  ]
+}
+{% endschema %}

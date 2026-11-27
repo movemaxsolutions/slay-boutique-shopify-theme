@@ -1,0 +1,40 @@
+{
+  "sections": {
+    "banner": {
+      "type": "boutique-page-banner",
+      "settings": {
+        "eyebrow": "Who We Are",
+        "title": "About",
+        "subtitle": "A curated boutique built on the belief that great style is intentional, not accidental.",
+        "bg_letter": "S",
+        "dark_bg": false,
+        "padding_top": 120,
+        "padding_bottom": 120
+      }
+    },
+    "about": {
+      "type": "boutique-about",
+      "settings": {
+        "manifesto": "Style is a way to say who you are without having to speak.",
+        "manifesto_author": "The SLAY Founders",
+        "story_eyebrow": "Our Story",
+        "story_heading": "Born from a love of beautiful things",
+        "story_text1": "SLAY began in 2022 with a simple belief — that every woman deserves access to curated, beautiful pieces that make her feel like the best version of herself, every single day.",
+        "story_text2": "We travel the world to source ethically made, timeless fashion from independent designers who share our obsession with quality, craft, and conscious style.",
+        "values_eyebrow": "What We Stand For",
+        "values_title": "Our Philosophy",
+        "val1_title": "Intentional Curation",
+        "val1_text": "Every piece in our collection is handpicked with purpose — no fillers, no fast fashion. Only items that earn a place in your wardrobe forever.",
+        "val2_title": "Ethical Sourcing",
+        "val2_text": "We partner exclusively with makers who pay fair wages, use sustainable materials, and operate with full transparency.",
+        "val3_title": "Timeless Quality",
+        "val3_text": "We reject the throwaway culture of trend cycles. Our pieces are designed to be worn for years, not seasons."
+      }
+    },
+    "marquee": {
+      "type": "boutique-marquee",
+      "settings": {}
+    }
+  },
+  "order": ["banner", "about", "marquee"]
+}

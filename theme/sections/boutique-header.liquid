@@ -1,0 +1,368 @@
+<style>
+  .boutique-highlights-bar {
+    background-color: {{ section.settings.highlight_bg_color | default: 'var(--clr-sand)' }};
+    color: {{ section.settings.highlight_text_color | default: 'var(--clr-charcoal)' }};
+    padding: 0.7rem 0;
+    text-align: center;
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    position: relative;
+    z-index: 100;
+    border-bottom: 1px solid rgba(0,0,0,0.03);
+  }
+
+  .highlights-bar__inner {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .highlights-bar__dot {
+    opacity: 0.4;
+  }
+
+  @media (max-width: 768px) {
+    .highlights-bar__inner span:not(:first-child) { display: none; }
+    .highlights-bar__dot { display: none; }
+  }
+
+  .boutique-header-wrapper {
+    background-color: {{ section.settings.bg_color | default: 'var(--clr-ivory)' }};
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+  }
+
+  /* Top Bar (Icons + Logo) */
+  .boutique-header__top-bar {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    padding: 0 4rem;
+    max-width: 1600px;
+    margin: 0 auto;
+  }
+
+  @media (max-width: 768px) {
+    .boutique-header__top-bar {
+      padding: 0.5rem 2rem;
+      grid-template-columns: 1fr auto 1fr;
+    }
+  }
+
+  /* Icons */
+  .boutique-header__icon-group {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+  }
+  .boutique-header__icon-group--right {
+    justify-content: flex-end;
+  }
+
+  .boutique-header__icon-link {
+    color: var(--clr-charcoal);
+    transition: color var(--transition-fast), transform var(--transition-fast);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .boutique-header__icon-link:hover {
+    color: var(--clr-secondary);
+    transform: translateY(-2px);
+  }
+  .boutique-header__icon-link svg {
+    width: 22px;
+    height: 22px;
+    stroke-width: 1.2px; /* Super thin, elegant stroke like inspiration */
+  }
+
+  /* Logo */
+  .boutique-header__logo-container {
+    text-align: center;
+  }
+  .boutique-header__logo {
+    display: inline-block;
+    color: var(--clr-secondary); /* Theme Pink Accent */
+  }
+  .header-icon-logo {
+    height: 60px;
+    width: auto;
+    display: block;
+    margin: 0 auto;
+    transition: opacity 0.3s ease;
+  }
+  .boutique-header__logo:hover .header-icon-logo {
+    opacity: 0.8;
+  }
+  @media (max-width: 768px) {
+    .header-icon-logo { height: 40px; }
+  }
+
+  /* Navigation Bar */
+  .boutique-nav-bar {
+    background-color: var(--clr-ivory);
+    padding: 0 3rem 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .boutique-nav__links {
+    display: flex;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    gap: 3rem;
+  }
+
+  .boutique-nav__item {
+    position: relative;
+  }
+
+  .boutique-nav__link {
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--clr-charcoal);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    padding: 1rem 0;
+    transition: color var(--transition-fast);
+  }
+
+  .boutique-nav__link:hover {
+    color: var(--clr-secondary);
+  }
+
+  .boutique-nav__link svg {
+    width: 1rem;
+    height: 1rem;
+    margin-left: 0.4rem;
+    opacity: 0.6;
+    transition: transform 0.3s ease;
+  }
+
+  /* Dropdown Styles */
+  .boutique-nav__dropdown {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%) translateY(10px);
+    background-color: var(--clr-ivory);
+    min-width: 220px;
+    list-style: none;
+    margin: 0;
+    padding: 1.5rem 0;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.06);
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 200;
+    border: 1px solid rgba(0,0,0,0.03);
+  }
+
+  .boutique-nav__item:hover .boutique-nav__dropdown {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  .boutique-nav__item:hover .boutique-nav__link svg {
+    transform: rotate(180deg);
+  }
+
+  .boutique-nav__dropdown a {
+    display: block;
+    padding: 0.8rem 2rem;
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    color: var(--clr-charcoal);
+    text-decoration: none;
+    text-align: center;
+    transition: all 0.3s ease;
+  }
+
+  .boutique-nav__dropdown a:hover {
+    color: var(--clr-secondary);
+    background-color: rgba(0,0,0,0.01);
+  }
+
+  @media (max-width: 990px) {
+    .boutique-nav-bar {
+      display: none; /* Mobile menu handled separately */
+    }
+  }
+</style>
+
+<div class="boutique-header-wrapper">
+  
+  {%- if section.settings.show_announcement -%}
+    <div class="boutique-highlights-bar">
+      <div class="highlights-bar__inner">
+        {%- if section.settings.announcement_1 != blank -%}<span>{{ section.settings.announcement_1 }}</span>{%- endif -%}
+        {%- if section.settings.announcement_2 != blank -%}<span class="highlights-bar__dot">•</span><span>{{ section.settings.announcement_2 }}</span>{%- endif -%}
+        {%- if section.settings.announcement_3 != blank -%}<span class="highlights-bar__dot">•</span><span>{{ section.settings.announcement_3 }}</span>{%- endif -%}
+      </div>
+    </div>
+  {%- endif -%}
+  
+  <div class="boutique-header__top-bar">
+    <!-- Left: Search -->
+    <div class="boutique-header__icon-group boutique-header__icon-group--left">
+      <a href="/search" class="boutique-header__icon-link" aria-label="Search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+      </a>
+    </div>
+
+    <!-- Center: Logo -->
+    <div class="boutique-header__logo-container">
+      <a href="/" class="boutique-header__logo" aria-label="Home">
+        {%- if section.settings.logo_image != blank -%}
+          {%- assign logo_style = 'max-width: ' | append: section.settings.logo_width | append: 'px; height: auto;' -%}
+          {{ section.settings.logo_image | image_url: width: 400 | image_tag: class: 'header-icon-logo', style: logo_style }}
+        {%- else -%}
+          <div style="max-width: {{ section.settings.logo_width }}px; margin: 0 auto;">
+            {% render 'icon-logo', class: 'header-icon-logo' %}
+          </div>
+        {%- endif -%}
+      </a>
+    </div>
+
+    <!-- Right: Account & Cart -->
+    <div class="boutique-header__icon-group boutique-header__icon-group--right">
+      {% if shop.customer_accounts_enabled %}
+        <a href="{{ routes.account_url }}" class="boutique-header__icon-link" aria-label="Account">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </a>
+      {% else %}
+        <a href="#" class="boutique-header__icon-link" aria-label="Account">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </a>
+      {% endif %}
+      <a href="{{ routes.cart_url }}" class="boutique-header__icon-link" aria-label="Cart">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+      </a>
+    </div>
+  </div>
+
+  <!-- Bottom: Navigation Links -->
+  <nav class="boutique-nav-bar">
+    <ul class="boutique-nav__links">
+      {%- for link in linklists[section.settings.menu].links -%}
+        <li class="boutique-nav__item">
+          <a href="{{ link.url }}" class="boutique-nav__link">
+            {{ link.title | upcase }}
+            {%- if link.links != blank -%}
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 9l6 6 6-6"/></svg>
+            {%- endif -%}
+          </a>
+          
+          {%- if link.links != blank -%}
+            <ul class="boutique-nav__dropdown">
+              {%- for childlink in link.links -%}
+                <li><a href="{{ childlink.url }}">{{ childlink.title | upcase }}</a></li>
+              {%- endfor -%}
+            </ul>
+          {%- endif -%}
+        </li>
+      {%- endfor -%}
+    </ul>
+  </nav>
+</div>
+
+{% schema %}
+{
+  "name": "Boutique Header",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Logo Setup"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo_image",
+      "label": "Custom Logo Image",
+      "info": "Overrides the default SVG logo if selected."
+    },
+    {
+      "type": "range",
+      "id": "logo_width",
+      "min": 80,
+      "max": 300,
+      "step": 10,
+      "unit": "px",
+      "label": "Logo Max Width",
+      "default": 150
+    },
+    {
+      "type": "header",
+      "content": "Highlights Bar"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_announcement",
+      "label": "Show Highlights Bar",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "announcement_1",
+      "label": "Text 1",
+      "default": "FREE WORLDWIDE SHIPPING"
+    },
+    {
+      "type": "text",
+      "id": "announcement_2",
+      "label": "Text 2",
+      "default": "NEW ARRIVALS EVERY WEEK"
+    },
+    {
+      "type": "text",
+      "id": "announcement_3",
+      "label": "Text 3",
+      "default": "SHOP THE MUSE COLLECTION"
+    },
+    {
+      "type": "header",
+      "content": "Navigation"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Primary Menu",
+      "default": "main-menu",
+      "info": "Dropdowns will automatically appear if you add nested links in the Shopify Navigation settings."
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Header Background Color",
+      "default": "#FCF9F7"
+    },
+    {
+      "type": "color",
+      "id": "highlight_bg_color",
+      "label": "Highlight Bar Background",
+      "default": "#F2E4DC"
+    },
+    {
+      "type": "color",
+      "id": "highlight_text_color",
+      "label": "Highlight Bar Text",
+      "default": "#222222"
+    }
+  ]
+}
+{% endschema %}

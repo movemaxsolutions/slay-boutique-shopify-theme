@@ -1,0 +1,88 @@
+{%- style -%}
+  .boutique-page-banner {
+    background-color: {% if section.settings.dark_bg %}var(--clr-charcoal){% else %}var(--clr-cream){% endif %};
+    padding: {{ section.settings.padding_top }}px 3rem {{ section.settings.padding_bottom }}px;
+    text-align: center;
+    border-bottom: 1px solid var(--clr-border);
+    position: relative;
+    overflow: hidden;
+  }
+  .boutique-page-banner::before {
+    content: '{{ section.settings.bg_letter }}';
+    position: absolute;
+    font-family: var(--font-display);
+    font-size: 28rem;
+    font-weight: 300;
+    letter-spacing: -0.05em;
+    color: {% if section.settings.dark_bg %}rgba(255,255,255,0.03){% else %}rgba(28,28,28,0.04){% endif %};
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    line-height: 1;
+    user-select: none;
+  }
+{%- endstyle -%}
+
+<div class="boutique-page-banner">
+  {%- if section.settings.eyebrow != blank -%}
+    <p class="boutique-page-banner__eyebrow" style="
+      font-family: var(--font-body);
+      font-size: 1.0rem;
+      font-weight: 300;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--clr-gold);
+      margin-bottom: 1.6rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+    ">
+      <span style="display:block;width:2.5rem;height:1px;background:var(--clr-gold);"></span>
+      {{ section.settings.eyebrow }}
+      <span style="display:block;width:2.5rem;height:1px;background:var(--clr-gold);"></span>
+    </p>
+  {%- endif -%}
+
+  <h1 style="
+    font-family: var(--font-display);
+    font-size: clamp(4rem, 7vw, 8rem);
+    font-weight: 300;
+    letter-spacing: 0.02em;
+    line-height: 1;
+    color: {% if section.settings.dark_bg %}var(--clr-ivory){% else %}var(--clr-charcoal){% endif %};
+    margin-bottom: {% if section.settings.subtitle != blank %}2rem{% else %}0{% endif %};
+    position: relative;
+  ">{{ section.settings.title }}</h1>
+
+  {%- if section.settings.subtitle != blank -%}
+    <p style="
+      font-family: var(--font-body);
+      font-size: 1.5rem;
+      font-weight: 300;
+      line-height: 1.8;
+      color: {% if section.settings.dark_bg %}rgba(250,250,248,0.6){% else %}var(--clr-mid){% endif %};
+      max-width: 55ch;
+      margin: 0 auto;
+      position: relative;
+    ">{{ section.settings.subtitle }}</p>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "Page Banner",
+  "tag": "section",
+  "settings": [
+    { "type": "text",     "id": "eyebrow",     "label": "Eyebrow" },
+    { "type": "text",     "id": "title",       "label": "Title",       "default": "Page Title" },
+    { "type": "textarea", "id": "subtitle",    "label": "Subtitle" },
+    { "type": "text",     "id": "bg_letter",   "label": "Background Letter", "default": "S" },
+    { "type": "checkbox", "id": "dark_bg",     "label": "Dark background",   "default": false },
+    { "type": "range",    "id": "padding_top", "label": "Padding top",    "min": 40, "max": 160, "step": 8, "unit": "px", "default": 96 },
+    { "type": "range",    "id": "padding_bottom","label": "Padding bottom", "min": 40, "max": 160, "step": 8, "unit": "px", "default": 96 }
+  ],
+  "presets": [{ "name": "Page Banner" }]
+}
+{% endschema %}

@@ -1,0 +1,9 @@
+{
+  "sections": {
+    "main": {
+      "type": "boutique-shipping",
+      "settings": {}
+    }
+  },
+  "order": ["main"]
+}

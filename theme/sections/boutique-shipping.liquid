@@ -1,0 +1,80 @@
+<style>
+.boutique-policy-wrapper {
+  padding: 10rem 3rem;
+  background-color: var(--clr-ivory);
+  min-height: 80vh;
+}
+.boutique-policy-container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+.boutique-policy__eyebrow {
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--clr-secondary);
+  display: block;
+  text-align: center;
+  margin-bottom: 2rem;
+}
+.boutique-policy__title {
+  font-family: var(--font-display) !important;
+  font-size: clamp(3rem, 5vw, 4.5rem);
+  font-weight: 300;
+  text-align: center;
+  color: var(--clr-charcoal);
+  margin-bottom: 6rem;
+  text-transform: uppercase;
+}
+.boutique-policy__content {
+  font-family: var(--font-body);
+  font-size: 1.1rem;
+  line-height: 2;
+  color: var(--clr-mid);
+}
+.boutique-policy__section {
+  margin-bottom: 5rem;
+}
+.boutique-policy__section-title {
+  font-family: var(--font-display) !important;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--clr-charcoal);
+  margin-bottom: 2rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+</style>
+
+<div class="boutique-policy-wrapper">
+  <div class="boutique-policy-container">
+    <span class="boutique-policy__eyebrow">Customer Care</span>
+    <h1 class="boutique-policy__title">Shipping Information</h1>
+
+    <div class="boutique-policy__content">
+      <div class="boutique-policy__section">
+        <h2 class="boutique-policy__section-title">01. Processing Times</h2>
+        <p>All orders are processed within 1-2 business days. Orders are not shipped or delivered on weekends or holidays. If we are experiencing a high volume of orders, shipments may be delayed by a few days. Please allow additional days in transit for delivery.</p>
+      </div>
+
+      <div class="boutique-policy__section">
+        <h2 class="boutique-policy__section-title">02. Shipping Rates & Delivery</h2>
+        <p>Shipping charges for your order will be calculated and displayed at checkout. We offer complimentary standard shipping on all orders over $150. For expedited shipping, additional fees will apply based on your location and selection.</p>
+      </div>
+
+      <div class="boutique-policy__section">
+        <h2 class="boutique-policy__section-title">03. International Shipping</h2>
+        <p>Slay Beauty ships worldwide. Please note that international orders may be subject to import duties and taxes (including VAT), which are incurred once a shipment reaches your destination country. Slay Beauty is not responsible for these charges if they are applied and are your responsibility as the customer.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Boutique Shipping",
+  "settings": []
+}
+{% endschema %}

@@ -1,0 +1,290 @@
+{{ 'boutique-luxe.css' | asset_url | stylesheet_tag }}
+
+<style>
+.boutique-hero-aesthetic {
+  position: relative;
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 6rem 3rem 10rem;
+  background-color: var(--clr-ivory);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+@media (max-width: 990px) {
+  .boutique-hero-aesthetic {
+    flex-direction: column-reverse;
+    padding: 2rem 1.5rem 6rem;
+  }
+}
+
+.boutique-hero__text-box {
+  background-color: rgba(248, 242, 239, 0.95);
+  backdrop-filter: blur(10px);
+  padding: 7rem 5rem;
+  width: 48%;
+  position: relative;
+  z-index: 2;
+  box-shadow: 15px 15px 40px rgba(0,0,0,0.04);
+  text-align: center;
+  transform: translateX(10%);
+  animation: fadeUp 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+  opacity: 0;
+}
+@media (max-width: 990px) {
+  .boutique-hero__text-box {
+    width: 90%;
+    transform: translateY(-40px);
+    padding: 3rem 2rem;
+    margin-top: -30px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+  }
+}
+
+@keyframes fadeUp {
+  0% { opacity: 0; transform: translateX(10%) translateY(40px); }
+  100% { opacity: 1; transform: translateX(10%) translateY(0); }
+}
+@media (max-width: 990px) {
+  @keyframes fadeUp {
+    0% { opacity: 0; transform: translateY(20px); }
+    100% { opacity: 1; transform: translateY(-40px); }
+  }
+}
+
+.boutique-hero__heading {
+  font-family: var(--font-display) !important;
+  font-size: clamp(2.5rem, 8vw, 6.5rem);
+  font-weight: 300;
+  line-height: 1.05;
+  letter-spacing: 0.05em;
+  color: var(--clr-charcoal);
+  margin-bottom: 2rem;
+  text-transform: uppercase;
+}
+
+.boutique-hero__subtext {
+  font-family: var(--font-body);
+  font-size: clamp(0.85rem, 3vw, 1.1rem);
+  font-weight: 500;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--clr-mid);
+  margin-bottom: 3rem;
+}
+
+.boutique-hero__btn-primary {
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 1.5rem 4.5rem;
+  background-color: var(--clr-charcoal);
+  color: var(--clr-ivory);
+  border: 1px solid var(--clr-charcoal);
+  text-decoration: none;
+  display: inline-block;
+  transition: all var(--transition-smooth);
+}
+.boutique-hero__btn-primary:hover {
+  background-color: transparent;
+  color: var(--clr-charcoal);
+}
+
+.boutique-hero__image-wrapper {
+  width: 62%;
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  animation: imgReveal 1.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+@media (max-width: 990px) {
+  .boutique-hero__image-wrapper { 
+    width: 100%; 
+    aspect-ratio: 3 / 4; 
+  }
+}
+
+@keyframes imgReveal {
+  0% { opacity: 0; transform: scale(1.05); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+.boutique-hero__image-wrapper img {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  object-fit: cover;
+  transition: transform 10s ease;
+}
+.boutique-hero-aesthetic:hover .boutique-hero__image-wrapper img {
+  transform: scale(1.05);
+}
+
+.boutique-hero__badge {
+  position: absolute;
+  bottom: -30px;
+  right: -30px;
+  width: 150px;
+  height: 150px;
+  background-color: var(--clr-sand);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 3;
+  animation: spin 25s linear infinite;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+@media (max-width: 749px) {
+  .boutique-hero__badge {
+    width: 110px; height: 110px;
+    bottom: -15px; right: -15px;
+  }
+}
+
+.boutique-hero__badge-text {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--clr-charcoal);
+  text-align: center;
+  width: 100%; height: 100%;
+  position: relative;
+}
+.boutique-hero__badge-text svg {
+  width: 100%; height: 100%;
+  fill: currentColor;
+}
+
+@keyframes spin {
+  100% { transform: rotate(360deg); }
+}
+
+.boutique-hero__script-accent {
+  position: absolute;
+  right: -80px;
+  top: 50%;
+  transform: translateY(-50%) rotate(-90deg);
+  font-family: var(--font-script);
+  font-size: 5rem;
+  color: var(--clr-dark-gold);
+  white-space: nowrap;
+  z-index: 2;
+  opacity: 0.9;
+}
+@media (max-width: 990px) {
+  .boutique-hero__script-accent { display: none; }
+}
+
+</style>
+
+<div class="boutique-hero-aesthetic">
+  
+  <div class="boutique-hero__text-box">
+    {%- if section.settings.heading != blank -%}
+      <h1 class="boutique-hero__heading">{{ section.settings.heading | newline_to_br }}</h1>
+    {%- endif -%}
+
+    {%- if section.settings.subtext != blank -%}
+      <p class="boutique-hero__subtext">{{ section.settings.subtext }}</p>
+    {%- endif -%}
+
+    {%- if section.settings.btn_primary_label != blank -%}
+      <a href="{{ section.settings.btn_primary_link }}" class="boutique-hero__btn-primary">
+        {{ section.settings.btn_primary_label }}
+      </a>
+    {%- endif -%}
+  </div>
+
+  <div class="boutique-hero__image-wrapper">
+    {%- if section.settings.image != blank -%}
+      {{ section.settings.image | image_url: width: 1200 | image_tag:
+        loading: 'eager',
+        alt: section.settings.image.alt
+      }}
+    {%- else -%}
+      <img src="{{ 'boutique_hero_img.png' | asset_url }}" alt="SLAY Boutique" style="width: 100%; height: 100%; object-fit: cover;">
+    {%- endif -%}
+    
+    <div class="boutique-hero__badge">
+      <div class="boutique-hero__badge-text">
+        <svg viewBox="0 0 100 100">
+          <path id="circlePath" d="M 50, 50 m -37, 0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0" fill="transparent"/>
+          <text>
+            <textPath href="#circlePath" startOffset="0%">
+              {{ section.settings.badge_text }} • {{ section.settings.badge_text }} • 
+            </textPath>
+          </text>
+        </svg>
+      </div>
+    </div>
+    
+    {%- if section.settings.script_accent != blank -%}
+      <div class="boutique-hero__script-accent">{{ section.settings.script_accent }}</div>
+    {%- endif -%}
+  </div>
+
+</div>
+
+{% schema %}
+{
+  "name": "Aesthetic Hero",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Hero Image"
+    },
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Heading",
+      "default": "NEW\nARRIVALS"
+    },
+    {
+      "type": "text",
+      "id": "subtext",
+      "label": "Subtext",
+      "default": "In aesthetic lifestyle"
+    },
+    {
+      "type": "text",
+      "id": "btn_primary_label",
+      "label": "Primary Button Label",
+      "default": "Shop Now"
+    },
+    {
+      "type": "url",
+      "id": "btn_primary_link",
+      "label": "Primary Button Link"
+    },
+    {
+      "type": "text",
+      "id": "badge_text",
+      "label": "Badge Text",
+      "default": "NEW NEW NEW"
+    },
+    {
+      "type": "text",
+      "id": "script_accent",
+      "label": "Script Accent Text",
+      "default": "we love you"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Aesthetic Hero"
+    }
+  ]
+}
+{% endschema %}
